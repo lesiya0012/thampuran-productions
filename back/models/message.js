@@ -20,5 +20,4 @@ const messageSchema = new mongoose.Schema({
     maxlength: [2000, 'Message is too long']
   }
 }, { timestamps: true });
-
 module.exports = mongoose.model('Message', messageSchema);

@@ -1,24 +1,17 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar.';
-import Footer from './components/Footer';
-import Home from './pages/Home';
-import Works from './pages/Works';
-import Team from './pages/Team';
-import Testimonials from './pages/Testimonial';
-import Contact from './pages/Contact';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import MainPage from "./MainPage";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+
 
 function App() {
   return (
     <Router>
-      <Navbar />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/works" element={<Works />} />
-        <Route path="/team" element={<Team />} />
-        <Route path="/testimonials" element={<Testimonials />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/main" element={<MainPage/>} />
       </Routes>
-      <Footer />
     </Router>
   );
 }

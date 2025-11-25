@@ -6,14 +6,11 @@ const morgan = require('morgan');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-
-console.log('MONGODB_URI:', process.env.MONGODB_URI);
-
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/auth');
 const contactRoutes = require('./routes/contact');
-const errorHandler = require('./middleware/errorhandler');
-
+const errorHandler = require('./middleware/errorHandler');
+const teamRoutes = require('./routes/teamroute');
 
 
 app.use(cors());
@@ -28,6 +25,17 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api', contactRoutes);
+app.use('/api/team', teamRoutes);
+
+
+app.use(errorHandler);
+
+
+
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+
 app.use(errorHandler);
 
 
