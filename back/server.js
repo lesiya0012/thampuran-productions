@@ -26,6 +26,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api', contactRoutes);
 app.use('/api/team', teamRoutes);
+//app.get('/ping', (req, res) => res.send('pong'));
+
 
 
 app.use(errorHandler);

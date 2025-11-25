@@ -11,7 +11,7 @@ function Login() {
 
   // Joi schema
   const loginSchema = Joi.object({
-    email: Joi.string().email({ tlds: { allow: false } }).required().messages({
+    email: Joi.string().email().required().messages({
       "string.empty": "Email is required",
       "string.email": "Invalid email format",
     }),
@@ -25,7 +25,7 @@ function Login() {
     e.preventDefault();
 
     // Joi validation
-    const { error } = loginSchema.validate({ email, password }, { abortEarly: false });
+    const { error } = loginSchema.validate({ email, password },{abortearly: false});
     if (error) {
       const formattedErrors = {};
       error.details.forEach((detail) => {
@@ -62,7 +62,7 @@ function Login() {
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          autoComplete="off" // ✅ correct value
+          autoComplete="off"
           className="w-full p-3 mb-2 bg-gray-900 border border-yellow-500 rounded text-white placeholder-gray-400"
         />
         {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
@@ -72,7 +72,7 @@ function Login() {
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          autoComplete="new-password" // ✅ correct value
+          autoComplete="new-password" 
           className="w-full p-3 mb-2 bg-gray-900 border border-yellow-500 rounded text-white placeholder-gray-400"
         />
         {errors.password && <p className="text-red-500 text-sm">{errors.password}</p>}
