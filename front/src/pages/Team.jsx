@@ -11,9 +11,9 @@ function Team() {
 
   return (
     <section className="bg-black min-h-screen py-10 px-4 text-white">
-      <h2 className="text-3xl font-bold text-center text-amber-500 mb-8">
-        Meet Our Creative Team
-      </h2>
+       <h2 className="text-4xl font-sans  text-center font-bold mb-4">
+          Meet Our <span className="text-yellow-500">Creative Team</span>
+        </h2>
 
       {/* Top row: 3 cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  justify-items-center mb-6">

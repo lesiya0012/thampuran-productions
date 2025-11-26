@@ -1,15 +1,46 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import Joi from "joi";
 
 function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-const navigate = useNavigate();
+  const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
+
+  // Joi schema
+  const registerSchema = Joi.object({
+    name: Joi.string().min(2).required().messages({
+      "string.empty": "Name is required",
+      "string.min": "Name must be at least 2 characters",
+    }),
+    email: Joi.string().email().required().messages({
+      "string.empty": "Email is required",
+      "string.email": "Invalid email format",
+    }),
+    password: Joi.string().min(6).required().messages({
+      "string.empty": "Password is required",
+      "string.min": "Password must be at least 6 characters",
+    }),
+  });
 
   const handleRegister = async (e) => {
     e.preventDefault();
+
+    const { error } = registerSchema.validate(
+      { name, email, password },
+      { abortEarly: false }
+    );
+
+    if (error) {
+      const formatted = {};
+      error.details.forEach((d) => (formatted[d.path[0]] = d.message));
+      setErrors(formatted);
+      return;
+    }
+
     try {
       const res = await axios.post("http://localhost:5000/api/auth/signup", {
         name,
@@ -18,50 +49,76 @@ const navigate = useNavigate();
       });
       localStorage.setItem("token", res.data.token);
       alert("Registration successful!");
-      navigate("/main")
+      navigate("/main");
     } catch (err) {
-      alert("Registration failed: " + err.response?.data?.error || err.message);
+      alert("Registration failed: " + (err.response?.data?.error || err.message));
     }
   };
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center">
+     <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden" style={{
+        background: "radial-gradient(circle at center, #1a1207, #000)",
+      }}>
+
+      {/* Glow background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-yellow-600/20 via-transparent to-black pointer-events-none" />
+       {/* Logo + Title */}
+        <div className="absolute top-35 flex flex-col items-center">
+
+        <h1 className="text-yellow-500 text-3xl font-bold tracking-wide">THAMPURAN</h1>
+        <p className="text-yellow-400 text-xs tracking-widest text-center">PRODUCTIONS</p>
+      </div>
+
+      {/* Form */}
       <form
+        noValidate
         onSubmit={handleRegister}
-        className="bg-black border-2 border-yellow-500 text-white p-8 rounded-lg shadow-lg w-full max-w-md"
+        className="bg-[#0c0c0c]/90 border border-yellow-600/40 p-8 rounded-xl shadow-2xl w-full max-w-md mt-30 backdrop-blur-sm z-10"
       >
-        <h2 className="text-yellow-500 text-2xl font-bold mb-6 text-center">Register</h2>
+        <h2 className="text-2xl text-white font-bold mb-1 text-center">Create Account</h2>
+        <p className="text-gray-400 text-center mb-6 text-sm">Join Thampuran Productions</p>
+
         <input
           type="text"
-          placeholder="Name"
+          placeholder="Your Name"
+          autoComplete="new-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          required
-          className="w-full p-3 mb-4 bg-gray-900 border border-yellow-500 rounded text-white placeholder-gray-400"
+          className="w-full p-3 mb-2 bg-black/40 border border-yellow-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500"
         />
+        {errors.name && <p className="text-red-500 text-sm mb-2">{errors.name}</p>}
+
         <input
           type="email"
-          placeholder="Email"
+          autoComplete="new-email"
+          placeholder="Enter your mail-id"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          required
-          className="w-full p-3 mb-4 bg-gray-900 border border-yellow-500 rounded text-white placeholder-gray-400"
+          className="w-full p-3 mb-2 bg-black/40 border border-yellow-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500"
         />
+        {errors.email && <p className="text-red-500 text-sm mb-2">{errors.email}</p>}
+
         <input
           type="password"
-          placeholder="Password"
+          autoComplete="new-password"
+          placeholder="Create a password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          required
-          className="w-full p-3 mb-6 bg-gray-900 border border-yellow-500 rounded text-white placeholder-gray-400"
+          className="w-full p-3 mb-4 bg-black/40 border border-yellow-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500"
         />
+        {errors.password && <p className="text-red-500 text-sm mb-2">{errors.password}</p>}
+
         <button
           type="submit"
-          className="w-full bg-yellow-500 text-black font-bold py-2 rounded hover:bg-yellow-400 transition"
+          className="w-full bg-gradient-to-r from-[#FFD700] to-[#ffb300] text-black font-bold py-2 rounded-lg hover:opacity-90 transition"
         >
           Register
         </button>
       </form>
+
+      <footer className="text-gray-600 text-xs mt-6 text-center z-10">
+        © 2024 Thampuran Productions. All rights reserved.
+      </footer>
     </div>
   );
 }
