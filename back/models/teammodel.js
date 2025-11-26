@@ -1,17 +1,17 @@
 const teammodel=[
   {
     id:1,
-    name: "Roshan",
-    email:"roshan@gmail.com",
-    designation:"Full Stack developer",
-    photo:"https://img.freepik.com/free-photo/portrait-white-man-isolated_53876-40306.jpg?semt=ais_hybrid&w=740&q=80"
+    name: "Alexander Edwin",
+    email:"alexanderedwin@gmail.com",
+    designation:"CEO",
+    photo:"http://localhost:5000/images/Alexander.png"
   },
   {
     id:2,
-    name: "Ravi",
-    email:"ravi@gmail.com",
-    designation:"Front-end developer",
-    photo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLpGh_iVtnRdvFi61zAP5iC8OuwCvuEyK0l9rrbWvob5x0JNwgSSrMsWWFwrt6nT3fhKc&usqp=CAU"
+    name: "Lesiya Alexander",
+    email:"lesiya@gmail.com",
+    designation:"WEB DEVELOPER",
+    photo:"http://localhost:5000/images/lesi.png"
   },
   {
     id:3,

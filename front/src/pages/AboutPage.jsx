@@ -5,7 +5,7 @@ const AboutPage = () => {
   return (
     <div className="min-h-screen bg-black flex items-center justify-center px-6">
       <div className="text-white py-16 w-full max-w-5xl text-center animate-fadeIn">
-        <h2 className="text-4xl font-bold mb-4">
+        <h2 className="text-4xl font-sans font-bold mb-4">
           About <span className="text-yellow-500">Us</span>
         </h2>
         <p className="text-lg text-gray-300 mb-10 max-w-3xl mx-auto transition duration-300 hover:text-yellow-100">

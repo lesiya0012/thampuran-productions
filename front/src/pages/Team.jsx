@@ -11,7 +11,7 @@ function Team() {
 
   return (
     <section className="bg-black min-h-screen py-10 px-4 text-white">
-      <h2 className="text-3xl font-bold text-center text-yellow-400 mb-8">
+      <h2 className="text-3xl font-bold text-center text-amber-500 mb-8">
         Meet Our Creative Team
       </h2>
 
@@ -25,7 +25,7 @@ function Team() {
             <img
               src={member.photo}
               alt={member.name}
-              className="w-24 h-24 rounded-full object-cover mb-4 border-4 border-yellow-400"
+              className="w-35 h-35 rounded-full object-cover mb-4 border-4 border-yellow-400"
             />
             <h3 className="text-lg font-semibold text-white">{member.name}</h3>
             <p className="text-yellow-400 text-sm">{member.designation}</p>
@@ -44,7 +44,7 @@ function Team() {
             <img
               src={member.photo}
               alt={member.name}
-              className="w-24 h-24 rounded-full object-cover mb-4 border-4 border-yellow-400"
+              className="w-30 h-30 rounded-full object-cover mb-4 border-4 border-yellow-400"
             />
             <h3 className="text-lg font-semibold text-white">{member.name}</h3>
             <p className="text-yellow-400 text-sm">{member.designation}</p>

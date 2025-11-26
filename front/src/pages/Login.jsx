@@ -55,7 +55,7 @@ function Login() {
         onSubmit={handleLogin}
         className="bg-black border-2 border-yellow-500 text-white p-8 rounded-lg shadow-lg w-full max-w-md"
       >
-        <h2 className="text-yellow-500 text-2xl font-bold mb-6 text-center">Login</h2>
+        <h2 className="text-yellow-500  text-2xl font-bold mb-6 text-center">Login</h2>
 
         <input
           type="email"
